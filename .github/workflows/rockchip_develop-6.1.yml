@@ -1,7 +1,6 @@
 name: rockchip kernel develop-6.1
 
 on:
-  repository_dispatch:
   workflow_dispatch:
 
 env:

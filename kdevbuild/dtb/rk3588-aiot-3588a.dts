@@ -3236,12 +3236,48 @@
 		clock-names = "i2c\0pclk";
 		interrupts = <0x00 0x13d 0x04>;
 		pinctrl-names = "default";
-		pinctrl-0 = <0x70>;
+		pinctrl-0 = <0x704>;
 		resets = <0x02 0xc0022 0x02 0xc0021>;
 		reset-names = "i2c\0apb";
 		#address-cells = <0x01>;
 		#size-cells = <0x00>;
-		status = "disabled";
+		status = "okay";
+
+		regulator@42 {
+			compatible = "rockchip,rk8602";
+			reg = <0x42>;
+			fcs,suspend-voltage-selector = <0x01>;
+			regulator-name = "vdd_cpu_big0_s0";
+			regulator-always-on;
+			regulator-boot-on;
+			regulator-min-microvolt = <0x86470>;
+			regulator-max-microvolt = <0x100590>;
+			regulator-ramp-delay = <0x8fc>;
+			vin-supply = <0x1c1>;
+			phandle = <0x19>;
+
+			regulator-state-mem {
+				regulator-off-in-suspend;
+			};
+		};
+
+		regulator@43 {
+			compatible = "rockchip,rk8603\0rockchip,rk8602";
+			reg = <0x43>;
+			fcs,suspend-voltage-selector = <0x01>;
+			regulator-name = "vdd_cpu_big1_s0";
+			regulator-always-on;
+			regulator-boot-on;
+			regulator-min-microvolt = <0x86470>;
+			regulator-max-microvolt = <0x100590>;
+			regulator-ramp-delay = <0x8fc>;
+			vin-supply = <0x1c1>;
+			phandle = <0x1d>;
+
+			regulator-state-mem {
+				regulator-off-in-suspend;
+			};
+		};
 	};
 
 	serial@fd890000 {
@@ -5720,7 +5756,7 @@
 		local-mac-address = [00 e0 4c 68 00 01];
 		tx_delay = <0x43>;
 		phy-handle = <0x106>;
-				pinctrl-names = "default";
+		pinctrl-names = "default";
 		pinctrl-0 = <0x107 0x108 0x109 0x10a 0x10b>;
 		snps,reset-gpio = <0x10c 0x0f 0x01>;
 		snps,reset-active-low;
@@ -6228,43 +6264,7 @@
 		reset-names = "i2c\0apb";
 		#address-cells = <0x01>;
 		#size-cells = <0x00>;
-		status = "okay";
-
-		regulator@42 {
-			compatible = "rockchip,rk8602";
-			reg = <0x42>;
-			fcs,suspend-voltage-selector = <0x01>;
-			regulator-name = "vdd_cpu_big0_s0";
-			regulator-always-on;
-			regulator-boot-on;
-			regulator-min-microvolt = <0x86470>;
-			regulator-max-microvolt = <0x100590>;
-			regulator-ramp-delay = <0x8fc>;
-			vin-supply = <0x14a>;
-			phandle = <0x19>;
-
-			regulator-state-mem {
-				regulator-off-in-suspend;
-			};
-		};
-
-		regulator@43 {
-			compatible = "rockchip,rk8603\0rockchip,rk8602";
-			reg = <0x43>;
-			fcs,suspend-voltage-selector = <0x01>;
-			regulator-name = "vdd_cpu_big1_s0";
-			regulator-always-on;
-			regulator-boot-on;
-			regulator-min-microvolt = <0x86470>;
-			regulator-max-microvolt = <0x100590>;
-			regulator-ramp-delay = <0x8fc>;
-			vin-supply = <0x14a>;
-			phandle = <0x1d>;
-
-			regulator-state-mem {
-				regulator-off-in-suspend;
-			};
-		};
+		status = "disabled";
 	};
 
 	i2c@feab0000 {
@@ -7043,78 +7043,6 @@
 		#size-cells = <0x00>;
 		status = "okay";
 
-		gpio-expander@20 {
-			compatible = "nxp,pca9555";
-			reg = <0x20>;
-			gpio-controller;
-			#gpio-cells = <0x02>;
-			status = "okay";
-			phandle = <0x1ac>;
-
-			4g-disable-hog {
-				gpio-hog;
-				gpios = <0x1ac 0x08 0x00>;
-				output-high;
-				line-name = "4g_disable";
-			};
-
-			4g-power-hog {
-				gpio-hog;
-				gpios = <0x1ac 0x05 0x00>;
-				output-high;
-				line-name = "4g_power";
-			};
-
-			4g-reset-hog {
-				gpio-hog;
-				gpios = <0x1ac 0x03 0x00>;
-				output-low;
-				line-name = "4g_reset";
-			};
-
-			usb0-power-hog {
-				gpio-hog;
-				gpios = <0x1ac 0x00 0x00>;
-				output-high;
-				line-name = "usb0_power";
-			};
-
-			phone-en-hog {
-				gpio-hog;
-				gpios = <0x1ac 0x0e 0x00>;
-				output-high;
-				line-name = "phone_en";
-			};
-
-			io1-hog {
-				gpio-hog;
-				gpios = <0x1ac 0x09 0x00>;
-				output-high;
-				line-name = "io1";
-			};
-
-			io2-hog {
-				gpio-hog;
-				gpios = <0x1ac 0x0a 0x00>;
-				output-high;
-				line-name = "io2";
-			};
-
-			io3-hog {
-				gpio-hog;
-				gpios = <0x1ac 0x0b 0x00>;
-				output-high;
-				line-name = "io3";
-			};
-
-			io4-hog {
-				gpio-hog;
-				gpios = <0x1ac 0x0c 0x00>;
-				output-high;
-				line-name = "io4";
-			};
-		};
-
 		usb-typec@22 {
 			compatible = "fcs,fusb302";
 			reg = <0x22>;
@@ -7441,7 +7369,6 @@
 		status = "okay";
 		orientation-switch;
 		sbu1-dc-gpios = <0x120 0x09 0x00>;
-		sbu2-dc-gpios = <0x157 0x19 0x00>;
 
 		dp-port {
 			#phy-cells = <0x00>;
@@ -7823,8 +7750,13 @@
 			};
 
 			hdmim0-tx1-hpd {
-				rockchip,pins = <0x01 0x06 0x05 0x18e>;
+				rockchip,pins = <0x01 0x06 0x05 0x192>;
 				phandle = <0x19e>;
+			};
+
+			hdmim2-tx1-cec {
+				rockchip,pins = <0x03 0x14 0x05 0x192>;
+				phandle = <0x709>;
 			};
 
 			hdmim1-rx {
@@ -7837,13 +7769,13 @@
 				phandle = <0x19d>;
 			};
 
-			hdmim2-tx1-scl {
-				rockchip,pins = <0x01 0x04 0x05 0x190>;
+			hdmim1-tx1-scl {
+				rockchip,pins = <0x03 0x16 0x05 0x190>;
 				phandle = <0x19f>;
 			};
 
-			hdmim2-tx1-sda {
-				rockchip,pins = <0x01 0x03 0x05 0x191>;
+			hdmim1-tx1-sda {
+				rockchip,pins = <0x03 0x15 0x05 0x191>;
 				phandle = <0x1a0>;
 			};
 
@@ -7858,6 +7790,11 @@
 			i2c0m0-xfer {
 				rockchip,pins = <0x00 0x0b 0x02 0x192 0x00 0x06 0x02 0x192>;
 				phandle = <0x70>;
+			};
+
+			i2c0m2-xfer {
+				rockchip,pins = <0x00 0x19 0x03 0x192 0x00 0x1a 0x03 0x192>;
+				phandle = <0x704>;
 			};
 		};
 
@@ -8600,6 +8537,26 @@
 				rockchip,pins = <0x00 0x1b 0x00 0x194>;
 				phandle = <0x177>;
 			};
+
+			vcc5v0-peripherals-en {
+				rockchip,pins = <0x03 0x1d 0x00 0x192>;
+				phandle = <0x700>;
+			};
+
+			usb0-pwren {
+				rockchip,pins = <0x04 0x02 0x00 0x192>;
+				phandle = <0x701>;
+			};
+
+			usb1-pwren {
+				rockchip,pins = <0x01 0x09 0x00 0x192>;
+				phandle = <0x702>;
+			};
+
+			usb2-pwren {
+				rockchip,pins = <0x04 0x16 0x00 0x192>;
+				phandle = <0x703>;
+			};
 		};
 
 		sdio-pwrseq {
@@ -8909,7 +8866,7 @@
 		reset-names = "ref\0hdp";
 		power-domains = <0x06 0x1a>;
 		pinctrl-names = "default";
-		pinctrl-0 = <0x19d 0x19e 0x19f 0x1a0 0x1a1>;
+		pinctrl-0 = <0x709 0x19e 0x19f 0x1a0>;
 		reg-io-width = <0x04>;
 		rockchip,grf = <0xbf>;
 		rockchip,vo1_grf = <0xd1>;
@@ -8917,8 +8874,7 @@
 		phy-names = "hdmi";
 		#sound-dai-cells = <0x00>;
 		status = "okay";
-		enable-gpios = <0x101 0x16 0x00>;
-		frl-enable-gpios = <0x101 0x16 0x01>;
+		enable-gpios = <0x120 0x00 0x00>;
 		phandle = <0x1be>;
 
 		ports {
@@ -9060,7 +9016,6 @@
 		reset-names = "pcie\0periph";
 		rockchip,pipe-grf = <0x6f>;
 		status = "disabled";
-		reset-gpios = <0x1ac 0x0f 0x00>;
 		vpcie3v3-supply = <0x1ad>;
 
 		legacy-interrupt-controller {
@@ -9354,18 +9309,6 @@
 		};
 	};
 
-	gpio-keys {
-		compatible = "gpio-keys";
-		autorepeat;
-
-		recovery {
-			debounce-interval = <0x64>;
-			gpios = <0x101 0x09 0x01>;
-			label = "GPIO RECOVERY";
-			linux,code = <0x42>;
-		};
-	};
-
 	chosen {
 		stdout-path = "serial2:1500000n8";
 	};
@@ -9380,23 +9323,17 @@
 	leds {
 		compatible = "gpio-leds";
 
-		led-1 {
-			gpios = <0x1ac 0x07 0x00>;
-			label = "pwr";
+		led-blue {
+			gpios = <0x10c 0x0f 0x00>;
+			label = "blue:work";
+			linux,default-trigger = "default-on";
 			default-state = "on";
 		};
 
-		led-2 {
-			gpios = <0x1ac 0x04 0x00>;
-			label = "data";
-			linux,default-trigger = "mmc0";
-			default-state = "on";
-		};
-
-		led-3 {
-			gpios = <0x1ac 0x01 0x00>;
-			label = "4g";
-			default-state = "on";
+		led-red {
+			gpios = <0x120 0x05 0x01>;
+			label = "red:standby";
+			default-state = "off";
 		};
 	};
 
@@ -9497,6 +9434,66 @@
 		regulator-max-microvolt = <0x4c4b40>;
 		vin-supply = <0x1c1>;
 		phandle = <0x6e>;
+	};
+
+	regulator-vcc5v0-peripherals {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc5v0_peripherals";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <0x4c4b40>;
+		regulator-max-microvolt = <0x4c4b40>;
+		enable-active-high;
+		gpios = <0x10c 0x1d 0x00>;
+		vin-supply = <0x1c1>;
+		pinctrl-names = "default";
+		pinctrl-0 = <0x700>;
+		phandle = <0x705>;
+	};
+
+	regulator-vcc5v0-usb0 {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc5v0_usb0";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <0x4c4b40>;
+		regulator-max-microvolt = <0x4c4b40>;
+		enable-active-high;
+		gpios = <0x120 0x02 0x00>;
+		vin-supply = <0x6e>;
+		pinctrl-names = "default";
+		pinctrl-0 = <0x701>;
+		phandle = <0x706>;
+	};
+
+	regulator-vcc5v0-usb1 {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc5v0_usb1";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <0x4c4b40>;
+		regulator-max-microvolt = <0x4c4b40>;
+		enable-active-high;
+		gpios = <0x101 0x09 0x00>;
+		vin-supply = <0x6e>;
+		pinctrl-names = "default";
+		pinctrl-0 = <0x702>;
+		phandle = <0x707>;
+	};
+
+	regulator-vcc5v0-usb2 {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc5v0_usb2";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <0x4c4b40>;
+		regulator-max-microvolt = <0x4c4b40>;
+		enable-active-high;
+		gpios = <0x120 0x16 0x00>;
+		vin-supply = <0x6e>;
+		pinctrl-names = "default";
+		pinctrl-0 = <0x703>;
+		phandle = <0x708>;
 	};
 
 	regulator-vcc3v3-pcie30 {

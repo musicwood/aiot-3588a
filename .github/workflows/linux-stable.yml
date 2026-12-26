@@ -1,7 +1,6 @@
 name: linux-stable
 
 on:
-  repository_dispatch:
   workflow_dispatch:
 
 env:

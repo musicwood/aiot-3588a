@@ -1,7 +1,6 @@
 name: openeuler kernel olk-6.6
 
 on:
-  repository_dispatch:
   workflow_dispatch:
 
 env:

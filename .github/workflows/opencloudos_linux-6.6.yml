@@ -1,7 +1,6 @@
 name: opencloudos kernel linux-6.6
 
 on:
-  repository_dispatch:
   workflow_dispatch:
 
 env:
