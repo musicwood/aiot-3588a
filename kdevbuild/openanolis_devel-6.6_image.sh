@@ -237,6 +237,8 @@ if [ -d kernel-headers ]; then
   fi
   sync
 fi
+# 开启 SSH 密码登录（Ubuntu/Debian/Fedora/CentOS 等所有发行版）
+bash "$(cd "$(dirname "$0")" && pwd)/fix_rootfs_ssh.sh" /mnt || true
 # lazy umount
 umount -l /mnt
 

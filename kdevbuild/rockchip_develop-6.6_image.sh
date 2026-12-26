@@ -496,6 +496,8 @@ KDEVFR
     echo "[kdev] armbian_first_run.txt 已写入"
 fi
 
+# 开启 SSH 密码登录（Ubuntu/Debian/Fedora/CentOS 等所有发行版）
+bash "$(cd "$(dirname "$0")" && pwd)/fix_rootfs_ssh.sh" /mnt || true
 # lazy umount
 umount -l /mnt
 
