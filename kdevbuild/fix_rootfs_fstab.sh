@@ -553,8 +553,7 @@ After=NetworkManager.service
 Wants=NetworkManager.service
 
 [Service]
-Type=oneshot
-RemainAfterExit=yes
+Type=simple
 # 注意：绝对不能再写 /etc/modprobe.d/blacklist-bcmdhd.conf
 # 之前那样做，一旦 WiFi 某次失败就永久屏蔽，之后再也不加载，
 # 导致 nmcli radio 显示 "WIFI-HW missing"，用户只能刷机才能恢复。
@@ -632,6 +631,24 @@ has_ip() {
 # 已经有了就退出
 has_ip && exit 0
 
+# trim-4g-apn 已改为后台 Type=simple，这里等待它完成后再拨号（最多 120 秒）
+j=0
+while [ ! -e /run/trim-4g-apn.done ] && [ $j -lt 120 ]; do
+    sleep 1
+    j=$((j+1))
+done
+
+# 等 usb0 出现（最多 15 秒）；没有 4G 网卡直接退出，避免空转
+j=0
+while [ ! -d /sys/class/net/usb0 ] && [ $j -lt 5 ]; do
+    sleep 3
+    j=$((j+1))
+done
+if [ ! -d /sys/class/net/usb0 ]; then
+    echo "[trim-4g-ip] 未检测到 usb0，跳过"
+    exit 0
+fi
+
 i=0
 while [ $i -lt 40 ]; do
     [ -d /sys/class/net/usb0 ] || { sleep 3; i=$((i+1)); continue; }
@@ -687,10 +704,10 @@ After=trim-4g-apn.service
 Wants=trim-4g-apn.service
 
 [Service]
-Type=oneshot
-RemainAfterExit=yes
+Type=simple
 # 顺序：trim-4g-apn 先跑完 AT+QNETDEVCTL=1,1,1（把 PDP 绑到 usb0）
-#       然后这里去要运营商 IP
+#       然后这里去要运营商 IP；脚本内部等待 /run/trim-4g-apn.done
+# 注意：用 Type=simple 避免没有 4G 模块时长时间阻塞 multi-user.target
 #
 # 2026-11-26 改：不再硬依赖 nmcli。
 #   fnOS / 桌面发行版  → NetworkManager（nmcli）
@@ -924,15 +941,16 @@ After=local-fs.target trim-4g-power.service
 Wants=trim-4g-power.service
 
 [Service]
-Type=oneshot
-RemainAfterExit=yes
+Type=simple
 # 2026-11-25 板子实测：Android 的 libreference-ril-quectel.so 用这套流程
 #   AT+QICSGP   设 APN（ctnet + 电信认证 ctnet@mycdma.cn）
 #   AT+QIDEACT  去激活
 #   AT+QIACT    激活 PDP（拿到运营商 IP，如 10.143.40.45）
 #   AT+QNETDEVCTL=1,1,1   ★★★ 把 PDP 绑定到 usb0 网卡
 #                         —— 少了这一步，usb0 有 IP 但完全不通！
-ExecStart=/bin/bash -c 'D=/dev/ttyUSB2; i=0; while [ ! -e $D ] && [ $i -lt 40 ]; do sleep 2; i=$((i+1)); done; [ -e $D ] || exit 0; sleep 12; printf "AT+QICSGP=1,1,\"ctnet\",\"ctnet@mycdma.cn\",\"ctnet@mycdma.cn\",0\r" > $D; sleep 2; printf "AT+QIDEACT=1\r" > $D; sleep 3; printf "AT+QIACT=1\r" > $D; sleep 6; printf "AT+QNETDEVCTL=1,1,1\r" > $D; sleep 3; exit 0'
+# 注意：用 Type=simple 避免没有 4G 模块时长时间阻塞 multi-user.target
+ExecStartPre=/bin/rm -f /run/trim-4g-apn.done
+ExecStart=/bin/bash -c 'D=/dev/ttyUSB2; i=0; while [ ! -e $D ] && [ $i -lt 40 ]; do sleep 2; i=$((i+1)); done; if [ -e $D ]; then sleep 12; printf "AT+QICSGP=1,1,\"ctnet\",\"ctnet@mycdma.cn\",\"ctnet@mycdma.cn\",0\r" > $D; sleep 2; printf "AT+QIDEACT=1\r" > $D; sleep 3; printf "AT+QIACT=1\r" > $D; sleep 6; printf "AT+QNETDEVCTL=1,1,1\r" > $D; sleep 3; fi; touch /run/trim-4g-apn.done; exit 0'
 
 [Install]
 WantedBy=multi-user.target
@@ -1014,7 +1032,9 @@ chmod 755 "$MNT/usr/local/sbin/reboot-loader.sh" 2>/dev/null || true
 # ==========================================================================
 if [ -d "$MNT/etc/netplan" ]; then
 cat > "$MNT/etc/netplan/99-kdev-network.yaml" <<'NETPLANEOF'
-# kdev: 确保板子的三个网口都被 systemd-networkd 管理
+# kdev: 确保 eth0 / usb0 被 systemd-networkd 管理
+# 注意：不要写空的 wifis.<if>.access-points: {}，netplan 会报
+#       "No access points defined" 并导致 systemd generator 崩溃
 network:
   version: 2
   renderer: networkd
@@ -1029,16 +1049,9 @@ network:
       dhcp4-overrides:
         route-metric: 600
       optional: true
-  wifis:
-    wlan0:
-      dhcp4: true
-      dhcp4-overrides:
-        route-metric: 100
-      optional: true
-      access-points: {}
 NETPLANEOF
 chmod 600 "$MNT/etc/netplan/99-kdev-network.yaml"
-echo "[fix_rootfs] 已装 99-kdev-network.yaml（netplan 配置 eth0/usb0/wlan0）"
+echo "[fix_rootfs] 已装 99-kdev-network.yaml（netplan 配置 eth0/usb0）"
 
 # 同时把原来的 netplan 配置备份并清空（防止它把接口设成静态/禁用）
 for f in "$MNT"/etc/netplan/*.yaml; do
