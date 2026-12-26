@@ -19,10 +19,6 @@ jobs:
         include:
           - set_vendor: armbian
             set_rootfs: armbian_plucky_gnome_aarch64.rar
-          - set_vendor: istoreos
-            set_rootfs: istoreos_24.10.5_arm64.rar
-          - set_vendor: openwrt
-            set_rootfs: openwrt_24.10.5_aarch64.rar
           - set_vendor: ubuntu
             set_rootfs: ubuntu_noble_24.04_arm64.rar
           - set_vendor: openeuler
