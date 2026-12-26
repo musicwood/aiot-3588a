@@ -4,6 +4,10 @@ name: ophub kernel 6.18.y
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+  actions: read
+
 env:
   TZ: Asia/Shanghai
 

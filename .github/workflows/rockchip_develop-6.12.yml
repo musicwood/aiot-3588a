@@ -3,6 +3,10 @@ name: rockchip kernel develop-6.12
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+  actions: read
+
 env:
   TZ: Asia/Shanghai
 

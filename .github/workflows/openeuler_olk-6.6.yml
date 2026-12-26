@@ -3,6 +3,10 @@ name: openeuler kernel olk-6.6
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+  actions: read
+
 env:
   TZ: Asia/Shanghai
 
