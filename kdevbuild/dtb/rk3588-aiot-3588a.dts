@@ -2037,7 +2037,7 @@
 
 	jpege-ccu {
 		compatible = "rockchip,vpu-jpege-ccu";
-		status = "disabled";
+		status = "okay";
 		phandle = <0xb4>;
 	};
 
@@ -2081,7 +2081,7 @@
 		compatible = "rockchip,mpp-service";
 		rockchip,taskqueue-count = <0x0c>;
 		rockchip,resetgroup-count = <0x01>;
-		status = "disabled";
+		status = "okay";
 		phandle = <0xaf>;
 	};
 
@@ -2339,7 +2339,7 @@
 
 	rkvenc-ccu {
 		compatible = "rockchip,rkv-encoder-v2-ccu";
-		status = "disabled";
+		status = "okay";
 		phandle = <0xba>;
 	};
 
@@ -3901,7 +3901,7 @@
 		rockchip,taskqueue-node = <0x00>;
 		rockchip,resetgroup-node = <0x00>;
 		power-domains = <0x06 0x15>;
-		status = "disabled";
+		status = "okay";
 	};
 
 	vdpu@fdb50400 {
@@ -3923,7 +3923,7 @@
 		rockchip,taskqueue-node = <0x00>;
 		rockchip,resetgroup-node = <0x00>;
 		power-domains = <0x06 0x15>;
-		status = "disabled";
+		status = "okay";
 	};
 
 	iommu@fdb50800 {
@@ -3935,7 +3935,7 @@
 		clock-names = "aclk\0iface";
 		power-domains = <0x06 0x15>;
 		#iommu-cells = <0x00>;
-		status = "disabled";
+		status = "okay";
 		phandle = <0xae>;
 	};
 
@@ -3958,7 +3958,7 @@
 		rockchip,srv = <0xaf>;
 		rockchip,taskqueue-node = <0x00>;
 		rockchip,resetgroup-node = <0x00>;
-		status = "disabled";
+		status = "okay";
 	};
 
 	rga@fdb60000 {
@@ -3995,7 +3995,7 @@
 		clock-names = "aclk_rga3_1\0hclk_rga3_1\0clk_rga3_1";
 		power-domains = <0x06 0x1e>;
 		iommus = <0xb1>;
-		status = "disabled";
+		status = "okay";
 	};
 
 	iommu@fdb70f00 {
@@ -4007,7 +4007,7 @@
 		clock-names = "aclk\0iface";
 		power-domains = <0x06 0x1e>;
 		#iommu-cells = <0x00>;
-		status = "disabled";
+		status = "okay";
 		phandle = <0xb1>;
 	};
 
@@ -4039,7 +4039,7 @@
 		rockchip,srv = <0xaf>;
 		rockchip,taskqueue-node = <0x01>;
 		power-domains = <0x06 0x15>;
-		status = "disabled";
+		status = "okay";
 	};
 
 	iommu@fdb90480 {
@@ -4051,7 +4051,7 @@
 		clock-names = "aclk\0iface";
 		power-domains = <0x06 0x15>;
 		#iommu-cells = <0x00>;
-		status = "disabled";
+		status = "okay";
 		phandle = <0xb2>;
 	};
 
@@ -4074,7 +4074,7 @@
 		rockchip,taskqueue-node = <0x02>;
 		rockchip,ccu = <0xb4>;
 		power-domains = <0x06 0x15>;
-		status = "disabled";
+		status = "okay";
 	};
 
 	iommu@fdba0800 {
@@ -4086,7 +4086,7 @@
 		clock-names = "aclk\0iface";
 		power-domains = <0x06 0x15>;
 		#iommu-cells = <0x00>;
-		status = "disabled";
+		status = "okay";
 		phandle = <0xb3>;
 	};
 
@@ -4109,7 +4109,7 @@
 		rockchip,taskqueue-node = <0x02>;
 		rockchip,ccu = <0xb4>;
 		power-domains = <0x06 0x15>;
-		status = "disabled";
+		status = "okay";
 	};
 
 	iommu@fdba4800 {
@@ -4121,7 +4121,7 @@
 		clock-names = "aclk\0iface";
 		power-domains = <0x06 0x15>;
 		#iommu-cells = <0x00>;
-		status = "disabled";
+		status = "okay";
 		phandle = <0xb5>;
 	};
 
@@ -4144,7 +4144,7 @@
 		rockchip,taskqueue-node = <0x02>;
 		rockchip,ccu = <0xb4>;
 		power-domains = <0x06 0x15>;
-		status = "disabled";
+		status = "okay";
 	};
 
 	iommu@fdba8800 {
@@ -4156,7 +4156,7 @@
 		clock-names = "aclk\0iface";
 		power-domains = <0x06 0x15>;
 		#iommu-cells = <0x00>;
-		status = "disabled";
+		status = "okay";
 		phandle = <0xb6>;
 	};
 
@@ -4179,7 +4179,7 @@
 		rockchip,taskqueue-node = <0x02>;
 		rockchip,ccu = <0xb4>;
 		power-domains = <0x06 0x15>;
-		status = "disabled";
+		status = "okay";
 	};
 
 	iommu@fdbac800 {
@@ -4191,7 +4191,7 @@
 		clock-names = "aclk\0iface";
 		power-domains = <0x06 0x15>;
 		#iommu-cells = <0x00>;
-		status = "disabled";
+		status = "okay";
 		phandle = <0xb7>;
 	};
 
@@ -4213,7 +4213,7 @@
 		rockchip,srv = <0xaf>;
 		rockchip,taskqueue-node = <0x06>;
 		iommus = <0xb8>;
-		status = "disabled";
+		status = "okay";
 	};
 
 	iommu@fdbb0800 {
@@ -4225,7 +4225,7 @@
 		clock-names = "aclk\0iface";
 		#iommu-cells = <0x00>;
 		power-domains = <0x06 0x15>;
-		status = "disabled";
+		status = "okay";
 		phandle = <0xb8>;
 	};
 
@@ -4245,11 +4245,13 @@
 		iommus = <0xb9>;
 		rockchip,srv = <0xaf>;
 		rockchip,ccu = <0xba>;
+		venc-supply = <0x70a>;
+		mem-supply = <0x70a>;
 		rockchip,taskqueue-node = <0x07>;
 		rockchip,task-capacity = <0x08>;
 		power-domains = <0x06 0x10>;
 		operating-points-v2 = <0xbb>;
-		status = "disabled";
+		status = "okay";
 	};
 
 	iommu@fdbdf000 {
@@ -4264,7 +4266,7 @@
 		rockchip,shootdown-entire;
 		#iommu-cells = <0x00>;
 		power-domains = <0x06 0x10>;
-		status = "disabled";
+		status = "okay";
 		phandle = <0xb9>;
 	};
 
@@ -4284,11 +4286,13 @@
 		iommus = <0xbc>;
 		rockchip,srv = <0xaf>;
 		rockchip,ccu = <0xba>;
+		venc-supply = <0x70a>;
+		mem-supply = <0x70a>;
 		rockchip,taskqueue-node = <0x07>;
 		rockchip,task-capacity = <0x08>;
 		power-domains = <0x06 0x11>;
 		operating-points-v2 = <0xbb>;
-		status = "disabled";
+		status = "okay";
 	};
 
 	iommu@fdbef000 {
@@ -4303,7 +4307,7 @@
 		rockchip,shootdown-entire;
 		#iommu-cells = <0x00>;
 		power-domains = <0x06 0x11>;
-		status = "disabled";
+		status = "okay";
 		phandle = <0xbc>;
 	};
 
@@ -4338,7 +4342,7 @@
 		rockchip,skip-pmu-idle-request;
 		rockchip,ccu-mode = <0x01>;
 		power-domains = <0x06 0x0e>;
-		status = "disabled";
+		status = "okay";
 		phandle = <0xc1>;
 	};
 
@@ -4367,7 +4371,7 @@
 		rockchip,rcb-info = <0x88 0x6000 0x89 0xc000 0x8d 0x16000 0x8c 0xc000 0x8b 0x2c000 0x85 0xc000 0x86 0x2000 0x87 0x1100 0x8a 0x3300 0x8e 0x47300>;
 		rockchip,rcb-min-width = <0x200>;
 		power-domains = <0x06 0x0e>;
-		status = "disabled";
+		status = "okay";
 	};
 
 	iommu@fdc38700 {
@@ -4383,7 +4387,7 @@
 		rockchip,master-handle-irq;
 		#iommu-cells = <0x00>;
 		power-domains = <0x06 0x0e>;
-		status = "disabled";
+		status = "okay";
 		phandle = <0xc0>;
 	};
 
@@ -4412,7 +4416,7 @@
 		rockchip,rcb-info = <0x88 0x6000 0x89 0xc000 0x8d 0x16000 0x8c 0xc000 0x8b 0x2c000 0x85 0xc000 0x86 0x2000 0x87 0x1100 0x8a 0x3300 0x8e 0x47300>;
 		rockchip,rcb-min-width = <0x200>;
 		power-domains = <0x06 0x0f>;
-		status = "disabled";
+		status = "okay";
 	};
 
 	iommu@fdc48700 {
@@ -4428,7 +4432,7 @@
 		rockchip,master-handle-irq;
 		#iommu-cells = <0x00>;
 		power-domains = <0x06 0x0f>;
-		status = "disabled";
+		status = "okay";
 		phandle = <0xc3>;
 	};
 
@@ -6466,6 +6470,7 @@
 					regulator-max-microvolt = <0xe7ef0>;
 					regulator-ramp-delay = <0x30d4>;
 					regulator-name = "vdd_vdenc_s0";
+					phandle = <0x70a>;
 
 					regulator-state-mem {
 						regulator-off-in-suspend;
